@@ -1,0 +1,105 @@
+syntax = "proto3";
+package plan.lockvault.v1;
+
+import "cosmos/msg/v1/msg.proto";
+
+option go_package = "github.com/plan-network/plan-core/x/lockvault/types";
+
+service Msg {
+  option (cosmos.msg.v1.service) = true;
+
+  rpc CreateLock(MsgCreateLock) returns (MsgCreateLockResponse);
+  rpc ClaimLockRewards(MsgClaimLockRewards) returns (MsgClaimLockRewardsResponse);
+  rpc Unlock(MsgUnlock) returns (MsgUnlockResponse);
+  rpc HarvestPoolStaking(MsgHarvestPoolStaking) returns (MsgHarvestPoolStakingResponse);
+  rpc UpdateLockParams(MsgUpdateLockParams) returns (MsgUpdateLockParamsResponse);
+  rpc SetCertifiedOperator(MsgSetCertifiedOperator) returns (MsgSetCertifiedOperatorResponse);
+  rpc ReinvestLockRewards(MsgReinvestLockRewards) returns (MsgReinvestLockRewardsResponse);
+  rpc SetAutoReinvest(MsgSetAutoReinvest) returns (MsgSetAutoReinvestResponse);
+}
+
+message MsgCreateLock {
+  option (cosmos.msg.v1.signer) = "creator";
+  string creator = 1;
+  string amount = 2;
+  uint64 duration_months = 3;
+  string validator_address = 4;
+  bool auto_reinvest = 5;
+}
+message MsgCreateLockResponse {
+  uint64 lock_id = 1;
+  int64 unlock_time = 2;
+  string staked_validator = 3;
+}
+
+message MsgClaimLockRewards {
+  option (cosmos.msg.v1.signer) = "owner";
+  string owner = 1;
+  uint64 lock_id = 2;
+}
+message MsgClaimLockRewardsResponse {
+  string rewarded_amount = 1;
+}
+
+message MsgUnlock {
+  option (cosmos.msg.v1.signer) = "owner";
+  string owner = 1;
+  uint64 lock_id = 2;
+}
+message MsgUnlockResponse {
+  string status = 1;
+  string released_amount = 2;
+  int64 unbonding_completion_time = 3;
+}
+
+message MsgHarvestPoolStaking {
+  option (cosmos.msg.v1.signer) = "authority";
+  string authority = 1;
+  string validator_address = 2;
+}
+message MsgHarvestPoolStakingResponse {
+  string harvested_amount = 1;
+}
+
+message MsgUpdateLockParams {
+  option (cosmos.msg.v1.signer) = "authority";
+  string authority = 1;
+  string admin_authority = 2;
+  string default_validator = 3;
+  uint64 apr_6m_bps = 4;
+  uint64 apr_12m_bps = 5;
+  bool locks_enabled = 6;
+  string min_lock_uplan = 7;
+  bool require_certified_operator = 8;
+  uint64 tier1_reinvest_cooldown_seconds = 9;
+}
+message MsgUpdateLockParamsResponse {}
+
+message MsgSetCertifiedOperator {
+  option (cosmos.msg.v1.signer) = "authority";
+  string authority = 1;
+  string operator_address = 2;
+  bool certified = 3;
+  string note = 4;
+}
+message MsgSetCertifiedOperatorResponse {}
+
+message MsgReinvestLockRewards {
+  option (cosmos.msg.v1.signer) = "owner";
+  string owner = 1;
+  uint64 lock_id = 2;
+}
+message MsgReinvestLockRewardsResponse {
+  string reinvested_amount = 1;
+  string new_principal = 2;
+}
+
+message MsgSetAutoReinvest {
+  option (cosmos.msg.v1.signer) = "owner";
+  string owner = 1;
+  uint64 lock_id = 2;
+  bool auto_reinvest = 3;
+}
+message MsgSetAutoReinvestResponse {
+  bool auto_reinvest = 1;
+}

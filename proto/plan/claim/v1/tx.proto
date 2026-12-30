@@ -1,0 +1,90 @@
+syntax = "proto3";
+package plan.claim.v1;
+
+import "cosmos/msg/v1/msg.proto";
+
+option go_package = "github.com/plan-network/plan-core/x/claim/types";
+
+service Msg {
+  option (cosmos.msg.v1.service) = true;
+
+  rpc StakeVault(MsgStakeVault) returns (MsgStakeVaultResponse);
+  rpc UnstakeVault(MsgUnstakeVault) returns (MsgUnstakeVaultResponse);
+  rpc HarvestVaultRewards(MsgHarvestVaultRewards) returns (MsgHarvestVaultRewardsResponse);
+  rpc TransferVaultFunds(MsgTransferVaultFunds) returns (MsgTransferVaultFundsResponse);
+  rpc SetAllocation(MsgSetAllocation) returns (MsgSetAllocationResponse);
+  rpc ClaimUnlocked(MsgClaimUnlocked) returns (MsgClaimUnlockedResponse);
+  rpc UpdateClaimParams(MsgUpdateClaimParams) returns (MsgUpdateClaimParamsResponse);
+}
+
+message MsgStakeVault {
+  option (cosmos.msg.v1.signer) = "authority";
+  string authority = 1;
+  string validator_address = 2;
+  string amount = 3;
+}
+message MsgStakeVaultResponse {
+  string staked_amount = 1;
+}
+
+message MsgUnstakeVault {
+  option (cosmos.msg.v1.signer) = "authority";
+  string authority = 1;
+  string validator_address = 2;
+  string amount = 3;
+}
+message MsgUnstakeVaultResponse {
+  string completion_time = 1;
+}
+
+message MsgHarvestVaultRewards {
+  option (cosmos.msg.v1.signer) = "authority";
+  string authority = 1;
+  string validator_address = 2;
+  string recipient = 3;
+}
+message MsgHarvestVaultRewardsResponse {
+  string harvested_amount = 1;
+  string recipient = 2;
+}
+
+message MsgTransferVaultFunds {
+  option (cosmos.msg.v1.signer) = "authority";
+  string authority = 1;
+  string to_address = 2;
+  string amount = 3;
+  string memo = 4;
+}
+message MsgTransferVaultFundsResponse {
+  string transferred_amount = 1;
+}
+
+message MsgSetAllocation {
+  option (cosmos.msg.v1.signer) = "authority";
+  string authority = 1;
+  string user_address = 2;
+  string legacy_id = 3;
+  string total_allocated = 4;
+  string operator_unlocked = 5;
+}
+message MsgSetAllocationResponse {}
+
+message MsgClaimUnlocked {
+  option (cosmos.msg.v1.signer) = "claimer";
+  string claimer = 1;
+}
+message MsgClaimUnlockedResponse {
+  string claimed_amount = 1;
+}
+
+message MsgUpdateClaimParams {
+  option (cosmos.msg.v1.signer) = "authority";
+  string authority = 1;
+  string admin_authority = 2;
+  string reward_recipient = 3;
+  int64 claim_start_time = 4;
+  uint64 vesting_quarters = 5;
+  int64 quarter_seconds = 6;
+  bool claims_enabled = 7;
+}
+message MsgUpdateClaimParamsResponse {}

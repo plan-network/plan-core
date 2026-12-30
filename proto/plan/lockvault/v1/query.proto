@@ -1,0 +1,71 @@
+syntax = "proto3";
+package plan.lockvault.v1;
+
+option go_package = "github.com/plan-network/plan-core/x/lockvault/types";
+
+service Query {
+  rpc PoolStatus(QueryPoolStatusRequest) returns (QueryPoolStatusResponse);
+  rpc LocksByOwner(QueryLocksByOwnerRequest) returns (QueryLocksByOwnerResponse);
+  rpc Tier1ReinvestStatus(QueryTier1ReinvestStatusRequest) returns (QueryTier1ReinvestStatusResponse);
+}
+
+message LockParams {
+  string admin_authority = 1;
+  string default_validator = 2;
+  uint64 apr_6m_bps = 3;
+  uint64 apr_12m_bps = 4;
+  bool locks_enabled = 5;
+  string min_lock_uplan = 6;
+  bool require_certified_operator = 7;
+  uint64 tier1_reinvest_cooldown_seconds = 8;
+}
+
+message LockRecord {
+  uint64 id = 1;
+  string owner = 2;
+  string amount = 3;
+  uint64 duration_months = 4;
+  uint64 apr_bps = 5;
+  int64 start_time = 6;
+  int64 unlock_time = 7;
+  int64 last_claim_time = 8;
+  string validator_address = 9;
+  string status = 10;
+  int64 unbonding_end_time = 11;
+  bool auto_reinvest = 12;
+}
+
+message LockGenesisState {
+  LockParams params = 1;
+  uint64 next_lock_id = 2;
+  repeated LockRecord locks = 3;
+  repeated string certified_operators = 4;
+}
+
+message QueryPoolStatusRequest {}
+message QueryPoolStatusResponse {
+  LockParams params = 1;
+  string vault_address = 2;
+  string vault_liquid_uplan = 3;
+  string vault_staked_uplan = 4;
+  string total_locked_uplan = 5;
+  uint64 active_locks_count = 6;
+  repeated string certified_operators = 7;
+}
+
+message QueryLocksByOwnerRequest {
+  string owner = 1;
+}
+message QueryLocksByOwnerResponse {
+  repeated LockRecord locks = 1;
+}
+
+message QueryTier1ReinvestStatusRequest {
+  string address = 1;
+}
+message QueryTier1ReinvestStatusResponse {
+  int64 last_reinvest_time = 1;
+  int64 next_available_time = 2;
+  uint64 cooldown_seconds = 3;
+  bool is_exempt_operator = 4;
+}
