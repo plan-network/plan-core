@@ -8,9 +8,13 @@
 
 Official Layer-1 Proof-of-Stake blockchain of the **PlanCoin 2.0 (`PLAN Network`)** ecosystem, built on security-hardened **Cosmos SDK `v0.50.15`**, **CometBFT `v0.38.27`**, and **IBC-Go `v8.8.0`**.
 
-- **Live Public Testnet & Explorer (`v2.0.12`):** https://xpl.sib-line.net
-- **Testnet Verification Report (`v2.0.3`):** [docs/TESTNET_VERIFICATION_REPORT_v2.0.3.md](./docs/TESTNET_VERIFICATION_REPORT_v2.0.3.md)
-- **Web Wallet & Gateway Repository:** https://github.com/plan-network/plan-wallet
+- **Official Website & Live Public Testnet:** https://plancoin.net
+- **Web Wallet & Block Explorer (`v2.0.12`):** https://wallet.plancoin.net
+- **Architecture Overview:** [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)
+- **Tokenomics & Continuity (`PLA/XPL → PLAN`):** [docs/TOKENOMICS.md](./docs/TOKENOMICS.md)
+- **Testnet Verification Report (`v2.0.3`):** [docs/TESTNET_VERIFICATION_REPORT_v2.0.3.md](./docs/TESTNET_VERIFICATION_REPORT_v2.0.3.md) · [On-Chain PoE](./docs/PROOF_OF_EXISTENCE.txt)
+- **Security Policy:** [SECURITY.md](./SECURITY.md)
+- **Web Wallet Repository:** https://github.com/plan-network/plan-wallet
 - **Official Telegram:** https://t.me/PlanCoin_2
 - **Official YouTube (`4K` Updates):** https://www.youtube.com/@PlanCoin2
 
