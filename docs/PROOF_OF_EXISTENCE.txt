@@ -1,0 +1,12 @@
+PlanCoin 2.0 (pland v2.0.3) — On-Chain Proof-of-Existence
+=========================================================
+Document:    docs/TESTNET_VERIFICATION_REPORT_v2.0.3.md
+SHA-256:     622fd7fc39dd08f845c91d7da049b672406a48044f0ffa982d4c1ed49d77060b
+Chain ID:    plancoin-2-test-1
+On-Chain Tx: A90DF2356A6D13B6476B718AD549D0CA6C99E3F611D61B22056AC1522079E50A
+Memo:        PLANCOIN2-AUDIT-v2.0.3-SHA256:622fd7fc39dd08f845c91d7da049b672406a48044f0ffa982d4c1ed49d77060b
+Explorer:    https://xpl.sib-line.net/?tx=A90DF2356A6D13B6476B718AD549D0CA6C99E3F611D61B22056AC1522079E50A
+Anchored At: 2026-12-30 (UTC)
+
+Verification command:
+  shasum -a 256 docs/TESTNET_VERIFICATION_REPORT_v2.0.3.md
